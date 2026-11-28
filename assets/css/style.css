@@ -109,7 +109,7 @@ body {
   justify-content: space-between;
 }
 
-/* Brand badge */
+/* Brand badge & Logo */
 #mainNav .navbar-brand {
   color: var(--text);
   padding: 0;
@@ -120,23 +120,37 @@ body {
 }
 
 .brand-badge {
-  font-weight: 800;
-  letter-spacing: 2px;
-  font-size: 0.95rem;
-  color: var(--text);
-  padding: 5px 12px;
+  padding: 5px 8px;
   background: var(--nav-pill-hover);
   border: 1px solid var(--border);
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  display: inline-block;
-  line-height: 1.2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.brand-logo-img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), filter 0.3s ease;
+}
+
+/* Light mode adaptation: ensures white logo is crisp and visible on light background */
+body:not(.dark) .brand-logo-img {
+  filter: invert(1) brightness(0.15);
 }
 
 #mainNav .navbar-brand:hover .brand-badge {
-  color: var(--accent);
   border-color: var(--accent);
   transform: scale(1.05);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+#mainNav .navbar-brand:hover .brand-logo-img {
+  transform: scale(1.08);
 }
 
 /* Nav Links inside Island */
@@ -328,8 +342,12 @@ body {
   }
 
   .brand-badge {
-    font-size: 0.9rem;
-    padding: 4px 10px;
+    padding: 4px 7px;
+  }
+
+  .brand-logo-img {
+    width: 24px;
+    height: 24px;
   }
 
   /* Mobile quick buttons: crisp round touch targets */
