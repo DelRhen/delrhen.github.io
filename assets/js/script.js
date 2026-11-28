@@ -57,13 +57,22 @@ document.addEventListener('DOMContentLoaded', function () {
   if (shapeToggleDesktop) shapeToggleDesktop.addEventListener('click', cycleShape);
   if (shapeToggleMobile) shapeToggleMobile.addEventListener('click', cycleShape);
 
-  // MOBILE NAV AUTO-CLOSE
+  // MOBILE MENU COLLAPSE STATE & AUTO-CLOSE
+  const collapseEl = document.getElementById('navMenu');
+  if (collapseEl && nav) {
+    collapseEl.addEventListener('show.bs.collapse', () => {
+      nav.classList.add('menu-open');
+    });
+    collapseEl.addEventListener('hidden.bs.collapse', () => {
+      nav.classList.remove('menu-open');
+    });
+  }
+
   document.querySelectorAll('#navMenu .nav-link').forEach(link => {
     link.addEventListener('click', () => {
-      const collapse = document.getElementById('navMenu');
-      if (collapse && window.bootstrap) {
-        const bsCollapse = bootstrap.Collapse.getInstance(collapse);
-        if (bsCollapse) bsCollapse.hide();
+      if (collapseEl && window.bootstrap) {
+        const bsCollapse = bootstrap.Collapse.getOrCreateInstance(collapseEl);
+        bsCollapse.hide();
       }
     });
   });
