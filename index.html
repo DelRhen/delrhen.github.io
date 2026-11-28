@@ -13,23 +13,42 @@
 <body class="dark">
 
   <!-- NAVBAR -->
-  <nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
-    <div class="container">
-      <a class="navbar-brand fw-bold" href="#hero">RHA</a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
-        <span class="navbar-toggler-icon"></span>
-      </button>
+  <nav class="navbar navbar-expand-lg fixed-top shape-capsule" id="mainNav" data-shape="capsule">
+    <div class="container-fluid nav-island-inner">
+      <a class="navbar-brand fw-bold" href="#hero">
+        <span class="brand-badge">RHA</span>
+      </a>
+
+      <!-- Mobile quick controls -->
+      <div class="d-flex align-items-center gap-2 d-lg-none">
+        <button class="btn btn-sm shape-toggle-btn" id="shapeToggleMobile" title="Switch navbar shape">
+          <i class="bi bi-pentagon"></i>
+        </button>
+        <button class="btn btn-sm dark-toggle-btn" id="darkToggleMobile" title="Toggle dark mode">
+          <i class="bi bi-moon-fill"></i>
+        </button>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+
       <div class="collapse navbar-collapse" id="navMenu">
-        <ul class="navbar-nav ms-auto gap-lg-2">
+        <ul class="navbar-nav mx-auto gap-lg-1">
           <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
           <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
           <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
           <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
           <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
         </ul>
-        <button class="btn btn-sm ms-lg-3 mt-2 mt-lg-0" id="darkToggle" title="Toggle dark mode">
-          <i class="bi bi-moon-fill"></i>
-        </button>
+        <div class="nav-actions d-none d-lg-flex align-items-center gap-2">
+          <button class="btn btn-sm shape-toggle-btn" id="shapeToggle" title="Change navbar shape (Pill, Cyber-Cut, Asymmetric, Squircle)">
+            <i class="bi bi-pentagon"></i>
+            <span class="shape-name">Pill</span>
+          </button>
+          <button class="btn btn-sm dark-toggle-btn" id="darkToggle" title="Toggle dark mode">
+            <i class="bi bi-moon-fill"></i>
+          </button>
+        </div>
       </div>
     </div>
   </nav>
