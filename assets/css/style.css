@@ -461,9 +461,9 @@ section {
 }
 
 .profile-wrapper {
-  width: 200px;
-  height: 200px;
-  border-radius: 50%;
+  width: 340px;
+  height: 390px;
+  border-radius: 10px;
   border: 3px solid var(--border);
   overflow: hidden;
   position: relative;
@@ -479,6 +479,9 @@ section {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: bottom 90%;
+  transform: scale(1.45);
+  transform-origin: center 80%;
   display: block;
 }
 
@@ -487,7 +490,7 @@ section {
 }
 
 .profile-wrapper:hover .profile-img-primary {
-  transform: scale(1.03);
+  transform: scale(1.52);
 }
 
 .profile-img-secondary {
@@ -499,7 +502,7 @@ section {
 }
 
 .profile-wrapper:hover .profile-img-secondary {
-  clip-path: polygon(48% 0, 100% 0, 100% 100%, 34% 100%);
+  clip-path: polygon(52% 0, 100% 0, 100% 100%, 40% 100%);
 }
 
 .hero-greeting {
@@ -900,8 +903,8 @@ footer p {
   }
 
   .profile-wrapper {
-    width: 160px;
-    height: 160px;
+    width: 180px;
+    height: 220px;
   }
 
   section {
@@ -917,8 +920,8 @@ footer p {
   }
 
   .profile-wrapper {
-    width: 135px;
-    height: 135px;
+    width: 155px;
+    height: 190px;
   }
 
   .hero-name {
