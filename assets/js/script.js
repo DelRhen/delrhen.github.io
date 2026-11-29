@@ -1,6 +1,5 @@
 document.addEventListener('DOMContentLoaded', function () {
 
-  // FLOATING CENTER ISLAND SCROLL STATE
   const nav = document.getElementById('mainNav');
   if (nav) {
     const handleScroll = () => {
@@ -14,7 +13,6 @@ document.addEventListener('DOMContentLoaded', function () {
     handleScroll();
   }
 
-  // NAVBAR SHAPES CONTROLLER
   const shapes = [
     { id: 'capsule', name: 'Pill' },
     { id: 'chamfer', name: 'Cyber' },
@@ -57,7 +55,6 @@ document.addEventListener('DOMContentLoaded', function () {
   if (shapeToggleDesktop) shapeToggleDesktop.addEventListener('click', cycleShape);
   if (shapeToggleMobile) shapeToggleMobile.addEventListener('click', cycleShape);
 
-  // MOBILE MENU COLLAPSE STATE & AUTO-CLOSE
   const collapseEl = document.getElementById('navMenu');
   if (collapseEl && nav) {
     collapseEl.addEventListener('show.bs.collapse', () => {
@@ -77,7 +74,6 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
-  // ACTIVE LINK ON SCROLL
   const sections = document.querySelectorAll('section[id]');
   const navLinks = document.querySelectorAll('#navMenu .nav-link');
 
@@ -96,7 +92,6 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }, { passive: true });
 
-  // DARK / LIGHT THEME TOGGLE
   const darkToggles = document.querySelectorAll('#darkToggle, #darkToggleMobile');
 
   function applyTheme(dark) {
@@ -149,7 +144,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
   fadeEls.forEach(el => observer.observe(el));
 
-  // HERO PARALLAX
   const hero = document.getElementById('hero');
   if (hero) {
     hero.addEventListener('mousemove', (e) => {

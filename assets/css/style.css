@@ -62,10 +62,6 @@ body {
 }
 
 
-/* =========================================================
-   CENTER ISLAND NAVBAR - FLOATING GLASS & SHAPES
-   ========================================================= */
-
 #mainNav {
   position: fixed;
   top: 20px;
@@ -109,7 +105,6 @@ body {
   justify-content: space-between;
 }
 
-/* Brand badge & Logo */
 #mainNav .navbar-brand {
   color: var(--text);
   padding: 0;
@@ -138,7 +133,6 @@ body {
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), filter 0.3s ease;
 }
 
-/* Light mode adaptation: ensures white logo is crisp and visible on light background */
 body:not(.dark) .brand-logo-img {
   filter: invert(1) brightness(0.15);
 }
@@ -153,7 +147,6 @@ body:not(.dark) .brand-logo-img {
   transform: scale(1.08);
 }
 
-/* Nav Links inside Island */
 #mainNav .navbar-nav {
   align-items: center;
 }
@@ -194,7 +187,6 @@ body:not(.dark) .brand-logo-img {
   background: var(--accent);
 }
 
-/* Action Controls (Shape & Dark Mode) */
 .nav-actions {
   display: flex;
   align-items: center;
@@ -247,11 +239,6 @@ body:not(.dark) .brand-logo-img {
   letter-spacing: 0.5px;
 }
 
-/* =========================================================
-   NAVBAR SHAPE VARIANTS
-   ========================================================= */
-
-/* Shape 1: Pill / Capsule (Default) */
 #mainNav.shape-capsule {
   border-radius: 9999px;
 }
@@ -262,7 +249,6 @@ body:not(.dark) .brand-logo-img {
   border-radius: 9999px;
 }
 
-/* Shape 2: Cyber / Chamfered Angular Cut (Futuristic Tech) */
 #mainNav.shape-chamfer {
   border-radius: 0;
   clip-path: polygon(
@@ -285,7 +271,6 @@ body:not(.dark) .brand-logo-img {
   );
 }
 
-/* Shape 3: Asymmetric Organic Cut */
 #mainNav.shape-asymmetric {
   border-radius: 30px 10px 30px 10px;
 }
@@ -296,7 +281,6 @@ body:not(.dark) .brand-logo-img {
   border-radius: 16px 5px 16px 5px;
 }
 
-/* Shape 4: Squircle Minimalist */
 #mainNav.shape-squircle {
   border-radius: 16px;
 }
@@ -307,7 +291,6 @@ body:not(.dark) .brand-logo-img {
   border-radius: 9px;
 }
 
-/* Mobile responsive center island */
 @media (max-width: 991.98px) {
   #mainNav {
     width: calc(100% - 24px) !important;
@@ -324,7 +307,6 @@ body:not(.dark) .brand-logo-img {
     padding: 7px 12px;
   }
 
-  /* When mobile menu opens, transition into a comfortable floating card */
   #mainNav.menu-open,
   #mainNav:has(.navbar-collapse.show),
   #mainNav:has(.navbar-collapse.collapsing) {
@@ -350,7 +332,6 @@ body:not(.dark) .brand-logo-img {
     height: 24px;
   }
 
-  /* Mobile quick buttons: crisp round touch targets */
   .shape-toggle-btn,
   .dark-toggle-btn {
     width: 36px;
@@ -389,7 +370,6 @@ body:not(.dark) .brand-logo-img {
     filter: invert(1) brightness(1.6);
   }
 
-  /* Mobile dropdown menu */
   #mainNav .navbar-collapse {
     width: 100%;
     margin-top: 10px;
@@ -486,12 +466,40 @@ section {
   border-radius: 50%;
   border: 3px solid var(--border);
   overflow: hidden;
+  position: relative;
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.profile-wrapper:hover {
+  border-color: var(--accent);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
 }
 
 .profile-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
+}
+
+.profile-img-primary {
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.profile-wrapper:hover .profile-img-primary {
+  transform: scale(1.03);
+}
+
+.profile-img-secondary {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%);
+  transition: clip-path 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.profile-wrapper:hover .profile-img-secondary {
+  clip-path: polygon(48% 0, 100% 0, 100% 100%, 34% 100%);
 }
 
 .hero-greeting {
@@ -608,6 +616,16 @@ section {
   margin-bottom: 4px;
 }
 
+.skill-category-title {
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
 
 .skill-card {
   background: var(--card-bg);
@@ -699,9 +717,6 @@ section {
   letter-spacing: 0.5px;
 }
 
-/* =====================
-   WEBDEV BANNER
-===================== */
 .webdev-banner {
   display: block;
   text-decoration: none;
@@ -812,9 +827,6 @@ body.dark .webdev-banner {
   }
 }
 
-/* =====================
-   CONTACT
-===================== */
 .contact-card {
   background: var(--card-bg);
   border: 1px solid var(--border);
