@@ -155,4 +155,38 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+  const customCursor = document.getElementById('customCursor');
+  const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  if (customCursor && isFinePointer) {
+    document.body.classList.add('has-custom-cursor');
+
+    const interactiveSelector = 'a, button, .btn, [role="button"], input, textarea, select, .project-card, .skill-card';
+
+    document.addEventListener('mousemove', (e) => {
+      customCursor.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0) translate(-50%, -50%)`;
+      if (!customCursor.classList.contains('is-visible')) {
+        customCursor.classList.add('is-visible');
+      }
+      const isInteractive = e.target instanceof Element && e.target.closest(interactiveSelector) !== null;
+      customCursor.classList.toggle('is-hovering', isInteractive);
+    }, { passive: true });
+
+    document.addEventListener('mouseleave', () => {
+      customCursor.classList.remove('is-visible');
+    });
+
+    document.addEventListener('mouseenter', () => {
+      customCursor.classList.add('is-visible');
+    });
+
+    document.addEventListener('mousedown', () => {
+      customCursor.classList.add('is-clicking');
+    });
+
+    document.addEventListener('mouseup', () => {
+      customCursor.classList.remove('is-clicking');
+    });
+  }
+
 });
