@@ -189,4 +189,56 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+  const scrollProgress = document.getElementById('scrollProgress');
+  if (scrollProgress) {
+    const updateScrollProgress = () => {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = scrollable > 0 ? Math.min(Math.max(window.scrollY / scrollable, 0), 1) : 0;
+      scrollProgress.style.transform = `scaleX(${progress})`;
+    };
+    window.addEventListener('scroll', updateScrollProgress, { passive: true });
+    window.addEventListener('resize', updateScrollProgress, { passive: true });
+    updateScrollProgress();
+  }
+
+  const copyEmailBtn = document.getElementById('copyEmailBtn');
+  const copyToast = document.getElementById('copyToast');
+  if (copyEmailBtn) {
+    let copyTimer = null;
+
+    const copyText = async (text) => {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return;
+      }
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+    };
+
+    copyEmailBtn.addEventListener('click', async () => {
+      const email = copyEmailBtn.dataset.email || 'rhendelancheta10@gmail.com';
+      try {
+        await copyText(email);
+        const icon = copyEmailBtn.querySelector('i');
+        if (icon) icon.className = 'bi bi-check-lg';
+        copyEmailBtn.classList.add('copied');
+        if (copyToast) copyToast.classList.add('show');
+
+        clearTimeout(copyTimer);
+        copyTimer = setTimeout(() => {
+          if (icon) icon.className = 'bi bi-copy';
+          copyEmailBtn.classList.remove('copied');
+          if (copyToast) copyToast.classList.remove('show');
+        }, 1800);
+      } catch (e) {}
+    });
+  }
+
 });
