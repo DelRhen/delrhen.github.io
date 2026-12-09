@@ -60,15 +60,19 @@
         <img src="assets/img/rhendel1.jfif" alt="Rhendel H. Ancheta" class="profile-img profile-img-primary"/>
         <img src="assets/img/rhendel2.jfif" alt="Rhendel H. Ancheta alternate" class="profile-img profile-img-secondary"/>
       </div>
+      
       <p class="hero-greeting">Hi, I'm</p>
       <h1 class="hero-name">Rhendel H. Ancheta</h1>
       <p class="hero-role">Aspiring Software &amp; Game Developer</p>
-      <div class="d-flex justify-content-center gap-3 mt-4">
-        <a href="#contact" class="btn btn-primary-custom">Contact Me</a>
-        <a href="#projects" class="btn btn-outline-custom">View Projects</a>
+      <div class="hero-cta d-flex justify-content-center flex-wrap gap-3 mt-4">
+        <a href="#projects" class="btn btn-primary-custom">
+          <span>View Projects</span>
+        </a>
+        <a href="#contact" class="btn btn-outline-custom">Contact Me</a>
       </div>
       <div class="social-links mt-4">
-        <a href="https://github.com/DelRhen" target="_blank" title="GitHub"><i class="bi bi-github"></i></a>
+        <a href="https://github.com/DelRhen" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub profile"><i class="bi bi-github"></i></a>
+        <a href="mailto:rhendelancheta10@gmail.com" title="Email" aria-label="Send email"><i class="bi bi-envelope"></i></a>
       </div>
     </div>
   </section>
@@ -100,9 +104,9 @@
             <div class="edu-icon"><i class="bi bi-mortarboard-fill"></i></div>
             <span class="edu-level">College</span>
             <h5>Polytechnic University of the Philippines</h5>
+            <p class="edu-program">Bachelor of Science in Information Technology</p>
             <p class="edu-detail">Sto. Tomas Campus</p>
-            <p class="edu-detail">Bachelor of Science in Information Technology</p>
-            <p class="edu-detail">3rd Year · 2024 – Present</p>
+            <p class="edu-meta">3rd Year &middot; 2024 – Present</p>
           </div>
         </div>
 
@@ -111,9 +115,9 @@
             <div class="edu-icon"><i class="bi bi-building"></i></div>
             <span class="edu-level">Secondary</span>
             <h5>Calamba Institute</h5>
+            <p class="edu-program">With Honors</p>
             <p class="edu-detail">Chipeco Avenue, Halang, Calamba City</p>
-            <p class="edu-detail">With Honors</p>
-            <p class="edu-detail">Graduated June 2024</p>
+            <p class="edu-meta">Graduated June 2024</p>
           </div>
         </div>
 
@@ -122,9 +126,9 @@
             <div class="edu-icon"><i class="bi bi-book-fill"></i></div>
             <span class="edu-level">Primary</span>
             <h5>Smart Kids Integrated School</h5>
-            <p class="edu-detail">Blk. 89 Lt. 25 Villa de Calamba, Brgy. La Mesa, Calamba City, Laguna</p>
-            <p class="edu-detail">Consistent Honor Student</p>
-            <p class="edu-detail">Graduated 2018</p>
+            <p class="edu-program">Consistent Honor Student</p>
+            <p class="edu-detail">Villa de Calamba, Brgy. La Mesa, Calamba City</p>
+            <p class="edu-meta">Graduated 2018</p>
           </div>
         </div>
 
@@ -202,8 +206,9 @@
 
         <div class="col-md-6">
           <div class="project-card fade-in-up">
-            <div class="project-img-wrapper">
-              <img src="assets/img/toda1.png" alt="Saimsim Terminal Dispatch System" class="project-img"/>
+            <div class="project-img-wrapper" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#todaModal" aria-label="Preview Saimsim Terminal Dispatch System screenshots">
+              <img src="assets/img/toda1.png" alt="Saimsim Terminal Dispatch System" class="project-img" loading="lazy"/>
+              <span class="project-img-badge"><i class="bi bi-images"></i> 4</span>
             </div>
             <div class="project-body">
               <h5>Saimsim Terminal Dispatch System</h5>
@@ -211,15 +216,21 @@
               <div class="project-tags">
                 <span>PHP</span><span>SQL</span><span>NGROK</span><span>Ajax</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Bootstrap</span>
               </div>
-              <button class="btn btn-outline-custom btn-sm mt-3" data-bs-toggle="modal" data-bs-target="#todaModal">View Project</button>
+              <div class="project-footer">
+                <button class="btn btn-outline-custom btn-sm" data-bs-toggle="modal" data-bs-target="#todaModal">
+                  <span>View Screenshots</span>
+                  <i class="bi bi-arrows-fullscreen ms-1"></i>
+                </button>
+              </div>
             </div>
           </div>
         </div>
 
         <div class="col-md-6">
           <div class="project-card fade-in-up">
-            <div class="project-img-wrapper">
-              <img src="assets/img/kusina-kita.png" alt="Kusina Kita" class="project-img"/>
+            <div class="project-img-wrapper" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#kusinaModal" aria-label="Preview Kusina Kita screenshots">
+              <img src="assets/img/kusina-kita.png" alt="Kusina Kita" class="project-img" loading="lazy"/>
+              <span class="project-img-badge"><i class="bi bi-images"></i> 6</span>
             </div>
             <div class="project-body">
               <h5>Kusina Kita</h5>
@@ -227,15 +238,21 @@
               <div class="project-tags">
                 <span>MySQL</span><span>Bootstrap</span><span>Python</span><span>JSON</span>
               </div>
-              <button class="btn btn-outline-custom btn-sm mt-3" data-bs-toggle="modal" data-bs-target="#kusinaModal">View Project</button>
+              <div class="project-footer">
+                <button class="btn btn-outline-custom btn-sm" data-bs-toggle="modal" data-bs-target="#kusinaModal">
+                  <span>View Screenshots</span>
+                  <i class="bi bi-arrows-fullscreen ms-1"></i>
+                </button>
+              </div>
             </div>
           </div>
         </div>
 
         <div class="col-md-6">
           <div class="project-card fade-in-up">
-            <div class="project-img-wrapper">
-              <img src="assets/img/gamedev1.png" alt="Deadzone Survival" class="project-img"/>
+            <div class="project-img-wrapper" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#deadzoneModal" aria-label="Preview Deadzone Survival screenshots">
+              <img src="assets/img/gamedev1.png" alt="Deadzone Survival" class="project-img" loading="lazy"/>
+              <span class="project-img-badge"><i class="bi bi-images"></i> 5</span>
             </div>
             <div class="project-body">
               <h5>Deadzone Survival</h5>
@@ -243,15 +260,21 @@
               <div class="project-tags">
                 <span>Python</span><span>Pygame</span>
               </div>
-              <button class="btn btn-outline-custom btn-sm mt-3" data-bs-toggle="modal" data-bs-target="#deadzoneModal">View Project</button>
+              <div class="project-footer">
+                <button class="btn btn-outline-custom btn-sm" data-bs-toggle="modal" data-bs-target="#deadzoneModal">
+                  <span>View Screenshots</span>
+                  <i class="bi bi-arrows-fullscreen ms-1"></i>
+                </button>
+              </div>
             </div>
           </div>
         </div>
 
         <div class="col-md-6">
           <div class="project-card fade-in-up">
-            <div class="project-img-wrapper">
-              <img src="assets/img/jp1.png" alt="Japan Surplus" class="project-img"/>
+            <div class="project-img-wrapper" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#japanSurplusModal" aria-label="Preview Japan Surplus Marketplace screenshots">
+              <img src="assets/img/jp1.png" alt="Japan Surplus" class="project-img" loading="lazy"/>
+              <span class="project-img-badge"><i class="bi bi-images"></i> 4</span>
             </div>
             <div class="project-body">
               <h5>Japan Surplus Marketplace</h5>
@@ -259,7 +282,12 @@
               <div class="project-tags">
                 <span>PHP</span><span>MySQL</span><span>Bootstrap</span>
               </div>
-              <button class="btn btn-outline-custom btn-sm mt-3" data-bs-toggle="modal" data-bs-target="#japanSurplusModal">View Project</button>
+              <div class="project-footer">
+                <button class="btn btn-outline-custom btn-sm" data-bs-toggle="modal" data-bs-target="#japanSurplusModal">
+                  <span>View Screenshots</span>
+                  <i class="bi bi-arrows-fullscreen ms-1"></i>
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -296,13 +324,15 @@
       <div class="row justify-content-center g-4">
         <div class="col-md-4">
           <div class="contact-card fade-in-up">
-            <i class="bi bi-telephone-fill"></i>
-            <p>DM for contact</p>
+            <div class="contact-icon"><i class="bi bi-chat-dots-fill"></i></div>
+            <span class="contact-label">Direct Message</span>
+            <p class="mb-0">DM for contact</p>
           </div>
         </div>
         <div class="col-md-4">
           <div class="contact-card fade-in-up">
-            <i class="bi bi-envelope-fill"></i>
+            <div class="contact-icon"><i class="bi bi-envelope-fill"></i></div>
+            <span class="contact-label">Email</span>
             <div class="contact-email-row">
               <a href="mailto:rhendelancheta10@gmail.com">rhendelancheta10@gmail.com</a>
               <button type="button" class="copy-email-btn" id="copyEmailBtn" data-email="rhendelancheta10@gmail.com" title="Copy email address" aria-label="Copy email address">
@@ -313,8 +343,9 @@
         </div>
         <div class="col-md-4">
           <div class="contact-card fade-in-up">
-            <i class="bi bi-github"></i>
-            <a href="https://github.com/DelRhen" target="_blank">github.com/DelRhen</a>
+            <div class="contact-icon"><i class="bi bi-github"></i></div>
+            <span class="contact-label">GitHub</span>
+            <a href="https://github.com/DelRhen" target="_blank" rel="noopener noreferrer">github.com/DelRhen</a>
           </div>
         </div>
       </div>
@@ -322,32 +353,42 @@
   </section>
 
   <footer>
-    <div class="container text-center">
-      <p>&copy; 2026 Rhendel H. Ancheta. All rights reserved.</p>
+    <div class="container footer-inner">
+      <p class="mb-0">&copy; 2026 Rhendel H. Ancheta. All rights reserved.</p>
+      <a href="#hero" class="back-to-top" title="Back to top" aria-label="Back to top">
+        <span>Back to top</span>
+        <i class="bi bi-arrow-up-short"></i>
+      </a>
     </div>
   </footer>
 
   <div class="modal fade" id="todaModal" tabindex="-1" aria-labelledby="todaModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-xl">
-      <div class="modal-content text-bg-dark">
+      <div class="modal-content project-modal-content">
         <div class="modal-header border-bottom-0">
           <h5 class="modal-title" id="todaModalLabel">Saimsim Terminal Dispatch System</h5>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body p-0">
           <div id="todaCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+              <button type="button" data-bs-target="#todaCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+              <button type="button" data-bs-target="#todaCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+              <button type="button" data-bs-target="#todaCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+              <button type="button" data-bs-target="#todaCarousel" data-bs-slide-to="3" aria-label="Slide 4"></button>
+            </div>
             <div class="carousel-inner">
               <div class="carousel-item active">
-                <img src="assets/img/toda1.png" class="d-block w-100" alt="Saimsim Terminal 1">
+                <img src="assets/img/toda1.png" class="d-block w-100 modal-carousel-img" alt="Saimsim Terminal 1" loading="lazy">
               </div>
               <div class="carousel-item">
-                <img src="assets/img/toda2.png" class="d-block w-100" alt="Saimsim Terminal 2">
+                <img src="assets/img/toda2.png" class="d-block w-100 modal-carousel-img" alt="Saimsim Terminal 2" loading="lazy">
               </div>
               <div class="carousel-item">
-                <img src="assets/img/toda3.png" class="d-block w-100" alt="Saimsim Terminal 3">
+                <img src="assets/img/toda3.png" class="d-block w-100 modal-carousel-img" alt="Saimsim Terminal 3" loading="lazy">
               </div>
               <div class="carousel-item">
-                <img src="assets/img/toda4.png" class="d-block w-100" alt="Saimsim Terminal 4">
+                <img src="assets/img/toda4.png" class="d-block w-100 modal-carousel-img" alt="Saimsim Terminal 4" loading="lazy">
               </div>
             </div>
             <button class="carousel-control-prev" type="button" data-bs-target="#todaCarousel" data-bs-slide="prev">
@@ -366,31 +407,39 @@
 
   <div class="modal fade" id="kusinaModal" tabindex="-1" aria-labelledby="kusinaModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-xl">
-      <div class="modal-content text-bg-dark">
+      <div class="modal-content project-modal-content">
         <div class="modal-header border-bottom-0">
           <h5 class="modal-title" id="kusinaModalLabel">Kusina Kita</h5>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body p-0">
           <div id="kusinaCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+              <button type="button" data-bs-target="#kusinaCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+              <button type="button" data-bs-target="#kusinaCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+              <button type="button" data-bs-target="#kusinaCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+              <button type="button" data-bs-target="#kusinaCarousel" data-bs-slide-to="3" aria-label="Slide 4"></button>
+              <button type="button" data-bs-target="#kusinaCarousel" data-bs-slide-to="4" aria-label="Slide 5"></button>
+              <button type="button" data-bs-target="#kusinaCarousel" data-bs-slide-to="5" aria-label="Slide 6"></button>
+            </div>
             <div class="carousel-inner">
               <div class="carousel-item active">
-                <img src="assets/img/kusina-kita.png" class="d-block w-100" alt="Kusina Kita 1">
+                <img src="assets/img/kusina-kita.png" class="d-block w-100 modal-carousel-img" alt="Kusina Kita 1" loading="lazy">
               </div>
               <div class="carousel-item">
-                <img src="assets/img/kusinakita2.png" class="d-block w-100" alt="Kusina Kita 2">
+                <img src="assets/img/kusinakita2.png" class="d-block w-100 modal-carousel-img" alt="Kusina Kita 2" loading="lazy">
               </div>
               <div class="carousel-item">
-                <img src="assets/img/kusinakita3.png" class="d-block w-100" alt="Kusina Kita 3">
+                <img src="assets/img/kusinakita3.png" class="d-block w-100 modal-carousel-img" alt="Kusina Kita 3" loading="lazy">
               </div>
               <div class="carousel-item">
-                <img src="assets/img/kusinakita4.png" class="d-block w-100" alt="Kusina Kita 4">
+                <img src="assets/img/kusinakita4.png" class="d-block w-100 modal-carousel-img" alt="Kusina Kita 4" loading="lazy">
               </div>
               <div class="carousel-item">
-                <img src="assets/img/kusinakita5.png" class="d-block w-100" alt="Kusina Kita 5">
+                <img src="assets/img/kusinakita5.png" class="d-block w-100 modal-carousel-img" alt="Kusina Kita 5" loading="lazy">
               </div>
               <div class="carousel-item">
-                <img src="assets/img/kusinakita6.png" class="d-block w-100" alt="Kusina Kita 6">
+                <img src="assets/img/kusinakita6.png" class="d-block w-100 modal-carousel-img" alt="Kusina Kita 6" loading="lazy">
               </div>
             </div>
             <button class="carousel-control-prev" type="button" data-bs-target="#kusinaCarousel" data-bs-slide="prev">
@@ -409,28 +458,35 @@
 
   <div class="modal fade" id="deadzoneModal" tabindex="-1" aria-labelledby="deadzoneModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-xl">
-      <div class="modal-content text-bg-dark">
+      <div class="modal-content project-modal-content">
         <div class="modal-header border-bottom-0">
           <h5 class="modal-title" id="deadzoneModalLabel">Deadzone Survival</h5>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body p-0">
           <div id="deadzoneCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+              <button type="button" data-bs-target="#deadzoneCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+              <button type="button" data-bs-target="#deadzoneCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+              <button type="button" data-bs-target="#deadzoneCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+              <button type="button" data-bs-target="#deadzoneCarousel" data-bs-slide-to="3" aria-label="Slide 4"></button>
+              <button type="button" data-bs-target="#deadzoneCarousel" data-bs-slide-to="4" aria-label="Slide 5"></button>
+            </div>
             <div class="carousel-inner">
               <div class="carousel-item active">
-                <img src="assets/img/gamedev1.png" class="d-block w-100" alt="Deadzone Survival 1">
+                <img src="assets/img/gamedev1.png" class="d-block w-100 modal-carousel-img" alt="Deadzone Survival 1" loading="lazy">
               </div>
               <div class="carousel-item">
-                <img src="assets/img/gamedev2.jpg" class="d-block w-100" alt="Deadzone Survival 2">
+                <img src="assets/img/gamedev2.jpg" class="d-block w-100 modal-carousel-img" alt="Deadzone Survival 2" loading="lazy">
               </div>
               <div class="carousel-item">
-                <img src="assets/img/gamedev3.jpg" class="d-block w-100" alt="Deadzone Survival 3">
+                <img src="assets/img/gamedev3.jpg" class="d-block w-100 modal-carousel-img" alt="Deadzone Survival 3" loading="lazy">
               </div>
               <div class="carousel-item">
-                <img src="assets/img/gamedev4.jpg" class="d-block w-100" alt="Deadzone Survival 4">
+                <img src="assets/img/gamedev4.jpg" class="d-block w-100 modal-carousel-img" alt="Deadzone Survival 4" loading="lazy">
               </div>
               <div class="carousel-item">
-                <img src="assets/img/gamedev5.jpg" class="d-block w-100" alt="Deadzone Survival 5">
+                <img src="assets/img/gamedev5.jpg" class="d-block w-100 modal-carousel-img" alt="Deadzone Survival 5" loading="lazy">
               </div>
             </div>
             <button class="carousel-control-prev" type="button" data-bs-target="#deadzoneCarousel" data-bs-slide="prev">
@@ -449,25 +505,31 @@
 
   <div class="modal fade" id="japanSurplusModal" tabindex="-1" aria-labelledby="japanSurplusModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-xl">
-      <div class="modal-content text-bg-dark">
+      <div class="modal-content project-modal-content">
         <div class="modal-header border-bottom-0">
           <h5 class="modal-title" id="japanSurplusModalLabel">Japan Surplus Marketplace</h5>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body p-0">
           <div id="japanSurplusCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+              <button type="button" data-bs-target="#japanSurplusCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+              <button type="button" data-bs-target="#japanSurplusCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+              <button type="button" data-bs-target="#japanSurplusCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+              <button type="button" data-bs-target="#japanSurplusCarousel" data-bs-slide-to="3" aria-label="Slide 4"></button>
+            </div>
             <div class="carousel-inner">
               <div class="carousel-item active">
-                <img src="assets/img/jp1.png" class="d-block w-100" alt="Japan Surplus 1">
+                <img src="assets/img/jp1.png" class="d-block w-100 modal-carousel-img" alt="Japan Surplus 1" loading="lazy">
               </div>
               <div class="carousel-item">
-                <img src="assets/img/jp2.png" class="d-block w-100" alt="Japan Surplus 2">
+                <img src="assets/img/jp2.png" class="d-block w-100 modal-carousel-img" alt="Japan Surplus 2" loading="lazy">
               </div>
               <div class="carousel-item">
-                <img src="assets/img/jp3.png" class="d-block w-100" alt="Japan Surplus 3">
+                <img src="assets/img/jp3.png" class="d-block w-100 modal-carousel-img" alt="Japan Surplus 3" loading="lazy">
               </div>
               <div class="carousel-item">
-                <img src="assets/img/jp4.png" class="d-block w-100" alt="Japan Surplus 4">
+                <img src="assets/img/jp4.png" class="d-block w-100 modal-carousel-img" alt="Japan Surplus 4" loading="lazy">
               </div>
             </div>
             <button class="carousel-control-prev" type="button" data-bs-target="#japanSurplusCarousel" data-bs-slide="prev">
@@ -484,7 +546,7 @@
     </div>
   </div>
 
-  <a href="#" class="floating-cv" onclick="event.preventDefault()">
+  <a href="#" class="floating-cv" id="floatingCvBtn">
     <i class="bi bi-file-earmark-arrow-down-fill"></i>
     <span class="cv-text">Download CV</span>
   </a>

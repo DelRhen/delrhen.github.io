@@ -132,17 +132,25 @@ document.addEventListener('DOMContentLoaded', function () {
   
 
   const fadeEls = document.querySelectorAll('.fade-in-up');
-  const observer = new IntersectionObserver((entries) => {
+  const observer = new IntersectionObserver((entries, obs) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
         entry.target.classList.add('visible');
-      } else {
-        entry.target.classList.remove('visible');
+        obs.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.15 });
+  }, { threshold: 0.12 });
 
   fadeEls.forEach(el => observer.observe(el));
+
+  document.querySelectorAll('.project-img-wrapper[role="button"]').forEach(wrapper => {
+    wrapper.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        wrapper.click();
+      }
+    });
+  });
 
   const hero = document.getElementById('hero');
   if (hero) {
@@ -203,8 +211,28 @@ document.addEventListener('DOMContentLoaded', function () {
 
   const copyEmailBtn = document.getElementById('copyEmailBtn');
   const copyToast = document.getElementById('copyToast');
+  const floatingCvBtn = document.getElementById('floatingCvBtn');
+  let toastTimer = null;
+
+  const showToast = (message, duration = 1800) => {
+    if (!copyToast) return;
+    copyToast.textContent = message;
+    copyToast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      copyToast.classList.remove('show');
+    }, duration);
+  };
+
+  if (floatingCvBtn) {
+    floatingCvBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      showToast('CV download coming soon!', 2000);
+    });
+  }
+
   if (copyEmailBtn) {
-    let copyTimer = null;
+    let copyBtnTimer = null;
 
     const copyText = async (text) => {
       if (navigator.clipboard && window.isSecureContext) {
@@ -229,13 +257,12 @@ document.addEventListener('DOMContentLoaded', function () {
         const icon = copyEmailBtn.querySelector('i');
         if (icon) icon.className = 'bi bi-check-lg';
         copyEmailBtn.classList.add('copied');
-        if (copyToast) copyToast.classList.add('show');
+        showToast('Copied!');
 
-        clearTimeout(copyTimer);
-        copyTimer = setTimeout(() => {
+        clearTimeout(copyBtnTimer);
+        copyBtnTimer = setTimeout(() => {
           if (icon) icon.className = 'bi bi-copy';
           copyEmailBtn.classList.remove('copied');
-          if (copyToast) copyToast.classList.remove('show');
         }, 1800);
       } catch (e) {}
     });
