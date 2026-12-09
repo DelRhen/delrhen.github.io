@@ -520,7 +520,7 @@ section {
   width: 280px;
   height: 325px;
   border-radius: 16px;
-  border: 2px solid var(--border);
+  border: none;
   overflow: hidden;
   position: relative;
   box-shadow: var(--shadow);
@@ -531,7 +531,7 @@ section {
   --glare-opacity: 0;
   --img-x: 0px;
   --img-y: 0px;
-  transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: box-shadow 0.35s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .profile-wrapper::after {
@@ -547,11 +547,10 @@ section {
 }
 
 .profile-wrapper.is-tilting {
-  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.08s ease-out;
+  transition: box-shadow 0.25s ease, transform 0.08s ease-out;
 }
 
 .profile-wrapper:hover {
-  border-color: var(--accent);
   box-shadow: var(--shadow-hover);
   transform: translateY(-4px);
 }
@@ -564,37 +563,56 @@ section {
   transform: translate3d(var(--img-x), var(--img-y), 0) scale(1.48);
   transform-origin: center 80%;
   display: block;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), filter 0.35s ease;
 }
 
-.profile-img-primary {
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+.profile-wrapper:hover .profile-img {
+  filter: blur(2.5px) brightness(0.78);
 }
 
 .profile-wrapper:hover .profile-img-primary {
-  transform: translate3d(var(--img-x), var(--img-y), 0) scale(1.54);
-}
-
-.profile-fg-cutout {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  pointer-events: none;
-  z-index: 2;
-  transform: translate3d(calc(var(--img-x) * -0.7), calc(var(--img-y) * -0.7), 36px) scale(1.06);
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translate3d(var(--img-x), var(--img-y), 0) scale(1.46);
 }
 
 .profile-img-secondary {
   position: absolute;
   inset: 0;
   clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%);
-  transition: clip-path 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: clip-path 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), filter 0.35s ease;
   pointer-events: none;
+  z-index: 1;
 }
 
 .profile-wrapper:hover .profile-img-secondary {
+  clip-path: polygon(52% 0, 100% 0, 100% 100%, 40% 100%);
+  transform: translate3d(var(--img-x), var(--img-y), 0) scale(1.46);
+}
+
+.profile-fg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: bottom 90%;
+  transform: translate3d(calc(var(--img-x) * -0.9), calc(var(--img-y) * -0.9), 0) scale(1.48);
+  transform-origin: center 80%;
+  pointer-events: none;
+  z-index: 2;
+  filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.5));
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.profile-wrapper:hover .profile-fg-img {
+  transform: translate3d(calc(var(--img-x) * -0.9), calc(var(--img-y) * -0.9), 0) scale(1.56);
+}
+
+.profile-fg-secondary {
+  clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%);
+  transition: clip-path 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.profile-wrapper:hover .profile-fg-secondary {
   clip-path: polygon(52% 0, 100% 0, 100% 100%, 40% 100%);
 }
 
