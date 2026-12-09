@@ -450,12 +450,14 @@ section {
   overflow: hidden;
   --mouse-x: 50%;
   --mouse-y: 45%;
+  --parallax-x: 0;
+  --parallax-y: 0;
 }
 
 #hero::before {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: -24px;
   background-image:
     radial-gradient(600px circle at var(--mouse-x) var(--mouse-y), rgba(150, 150, 150, 0.14), transparent 60%),
     linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
@@ -463,13 +465,44 @@ section {
   background-size: 100% 100%, 48px 48px, 48px 48px;
   mask-image: radial-gradient(ellipse 80% 75% at 50% 45%, #000 40%, transparent 100%);
   -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 45%, #000 40%, transparent 100%);
+  transform: translate3d(calc(var(--parallax-x) * -16px), calc(var(--parallax-y) * -16px), 0);
+  transition: transform 0.25s ease-out;
   pointer-events: none;
   z-index: 0;
+  will-change: transform;
 }
 
 #hero > .container {
   position: relative;
   z-index: 1;
+  perspective: 1100px;
+}
+
+.hero-badge,
+.hero-greeting,
+.hero-name,
+.hero-role,
+.hero-cta,
+.social-links {
+  transition: transform 0.25s ease-out;
+}
+
+#hero.is-parallax-active .hero-badge {
+  transform: translate3d(calc(var(--parallax-x) * 6px), calc(var(--parallax-y) * 6px), 0);
+}
+
+#hero.is-parallax-active .hero-name {
+  transform: translate3d(calc(var(--parallax-x) * 10px), calc(var(--parallax-y) * 10px), 0);
+}
+
+#hero.is-parallax-active .hero-role,
+#hero.is-parallax-active .hero-greeting {
+  transform: translate3d(calc(var(--parallax-x) * 7px), calc(var(--parallax-y) * 7px), 0);
+}
+
+#hero.is-parallax-active .hero-cta,
+#hero.is-parallax-active .social-links {
+  transform: translate3d(calc(var(--parallax-x) * 5px), calc(var(--parallax-y) * 5px), 0);
 }
 
 .profile-wrapper {
@@ -480,7 +513,28 @@ section {
   overflow: hidden;
   position: relative;
   box-shadow: var(--shadow);
-  transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-style: preserve-3d;
+  will-change: transform;
+  --glare-x: 50%;
+  --glare-y: 50%;
+  --glare-opacity: 0;
+  transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.profile-wrapper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(280px circle at var(--glare-x) var(--glare-y), rgba(255, 255, 255, 0.22), transparent 65%);
+  opacity: var(--glare-opacity);
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.profile-wrapper.is-tilting {
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.08s ease-out;
 }
 
 .profile-wrapper:hover {
@@ -777,12 +831,37 @@ section {
   background: var(--card-bg);
   border: 1px solid var(--border);
   border-radius: 14px;
-  overflow: hidden;
+  position: relative;
   height: 100%;
   display: flex;
   flex-direction: column;
   box-shadow: var(--shadow);
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+  transform-style: preserve-3d;
+  will-change: transform;
+  --glare-x: 50%;
+  --glare-y: 50%;
+  --glare-opacity: 0;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.project-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(340px circle at var(--glare-x) var(--glare-y), rgba(255, 255, 255, 0.14), transparent 65%);
+  opacity: var(--glare-opacity);
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+body:not(.dark) .project-card::after {
+  background: radial-gradient(340px circle at var(--glare-x) var(--glare-y), rgba(255, 255, 255, 0.45), transparent 65%);
+}
+
+.project-card.is-tilting {
+  transition: transform 0.08s ease-out, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 .project-card:hover {
@@ -795,9 +874,11 @@ section {
   width: 100%;
   height: 210px;
   overflow: hidden;
+  border-radius: 13px 13px 0 0;
   background: var(--bg-alt);
   position: relative;
   cursor: pointer;
+  transform: translateZ(14px);
 }
 
 .project-img {
@@ -829,6 +910,7 @@ section {
   align-items: center;
   gap: 5px;
   pointer-events: none;
+  transform: translateZ(20px);
 }
 
 .project-body {
@@ -836,6 +918,7 @@ section {
   flex: 1;
   display: flex;
   flex-direction: column;
+  transform: translateZ(18px);
 }
 
 .project-body h5 {

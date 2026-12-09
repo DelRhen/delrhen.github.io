@@ -152,19 +152,65 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
+  const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   const hero = document.getElementById('hero');
-  if (hero) {
+  if (hero && isFinePointer && !prefersReducedMotion) {
     hero.addEventListener('mousemove', (e) => {
       const rect = hero.getBoundingClientRect();
-      const x = ((e.clientX - rect.left) / rect.width) * 100;
-      const y = ((e.clientY - rect.top) / rect.height) * 100;
-      hero.style.setProperty('--mouse-x', `${x}%`);
-      hero.style.setProperty('--mouse-y', `${y}%`);
+      const xPct = ((e.clientX - rect.left) / rect.width) * 100;
+      const yPct = ((e.clientY - rect.top) / rect.height) * 100;
+      const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+      const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+
+      hero.classList.add('is-parallax-active');
+      hero.style.setProperty('--mouse-x', `${xPct}%`);
+      hero.style.setProperty('--mouse-y', `${yPct}%`);
+      hero.style.setProperty('--parallax-x', nx.toFixed(3));
+      hero.style.setProperty('--parallax-y', ny.toFixed(3));
+    }, { passive: true });
+
+    hero.addEventListener('mouseleave', () => {
+      hero.classList.remove('is-parallax-active');
+      hero.style.setProperty('--parallax-x', '0');
+      hero.style.setProperty('--parallax-y', '0');
+    });
+  }
+
+  function attach3DTilt(el, { maxTilt = 8, lift = -4, scale = 1.015 } = {}) {
+    el.addEventListener('mousemove', (e) => {
+      const rect = el.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width;
+      const y = (e.clientY - rect.top) / rect.height;
+      const rotateY = (x - 0.5) * 2 * maxTilt;
+      const rotateX = (0.5 - y) * 2 * maxTilt;
+
+      el.classList.add('is-tilting');
+      el.style.transform = `perspective(950px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(${lift}px) scale3d(${scale}, ${scale}, ${scale})`;
+      el.style.setProperty('--glare-x', `${(x * 100).toFixed(1)}%`);
+      el.style.setProperty('--glare-y', `${(y * 100).toFixed(1)}%`);
+      el.style.setProperty('--glare-opacity', '1');
+    }, { passive: true });
+
+    el.addEventListener('mouseleave', () => {
+      el.classList.remove('is-tilting');
+      el.style.transform = '';
+      el.style.setProperty('--glare-opacity', '0');
+    });
+  }
+
+  if (isFinePointer && !prefersReducedMotion) {
+    const profileWrapper = document.querySelector('.profile-wrapper');
+    if (profileWrapper) {
+      attach3DTilt(profileWrapper, { maxTilt: 10, lift: -4, scale: 1.02 });
+    }
+    document.querySelectorAll('.project-card').forEach(card => {
+      attach3DTilt(card, { maxTilt: 7, lift: -5, scale: 1.015 });
     });
   }
 
   const customCursor = document.getElementById('customCursor');
-  const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   if (customCursor && isFinePointer) {
     document.body.classList.add('has-custom-cursor');
