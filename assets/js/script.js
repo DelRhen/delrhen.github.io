@@ -178,7 +178,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  function attach3DTilt(el, { maxTilt = 8, lift = -4, scale = 1.015 } = {}) {
+  function attach3DTilt(el, { maxTilt = 8, lift = -4, scale = 1.015, innerParallax = 0 } = {}) {
     el.addEventListener('mousemove', (e) => {
       const rect = el.getBoundingClientRect();
       const x = (e.clientX - rect.left) / rect.width;
@@ -191,23 +191,156 @@ document.addEventListener('DOMContentLoaded', function () {
       el.style.setProperty('--glare-x', `${(x * 100).toFixed(1)}%`);
       el.style.setProperty('--glare-y', `${(y * 100).toFixed(1)}%`);
       el.style.setProperty('--glare-opacity', '1');
+      if (innerParallax) {
+        const ix = (0.5 - x) * 2 * innerParallax;
+        const iy = (0.5 - y) * 2 * innerParallax;
+        el.style.setProperty('--img-x', `${ix.toFixed(1)}px`);
+        el.style.setProperty('--img-y', `${iy.toFixed(1)}px`);
+      }
     }, { passive: true });
 
     el.addEventListener('mouseleave', () => {
       el.classList.remove('is-tilting');
       el.style.transform = '';
       el.style.setProperty('--glare-opacity', '0');
+      if (innerParallax) {
+        el.style.setProperty('--img-x', '0px');
+        el.style.setProperty('--img-y', '0px');
+      }
     });
   }
 
   if (isFinePointer && !prefersReducedMotion) {
     const profileWrapper = document.querySelector('.profile-wrapper');
     if (profileWrapper) {
-      attach3DTilt(profileWrapper, { maxTilt: 10, lift: -4, scale: 1.02 });
+      attach3DTilt(profileWrapper, { maxTilt: 10, lift: -4, scale: 1.02, innerParallax: 10 });
     }
     document.querySelectorAll('.project-card').forEach(card => {
       attach3DTilt(card, { maxTilt: 7, lift: -5, scale: 1.015 });
     });
+  }
+
+  const heroCanvas = document.getElementById('heroCanvas');
+  if (heroCanvas && hero && !prefersReducedMotion) {
+    const ctx = heroCanvas.getContext('2d');
+    if (ctx) {
+      const particles = [];
+      const particleCount = 46;
+      let width = 0;
+      let height = 0;
+      let mouseNx = 0;
+      let mouseNy = 0;
+      let targetNx = 0;
+      let targetNy = 0;
+      let rafId = null;
+      let isHeroVisible = true;
+
+      const resizeCanvas = () => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = hero.clientWidth;
+        height = hero.clientHeight;
+        heroCanvas.width = Math.floor(width * dpr);
+        heroCanvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
+
+      const initParticles = () => {
+        particles.length = 0;
+        for (let i = 0; i < particleCount; i++) {
+          const depth = 0.25 + Math.random() * 0.75;
+          particles.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.28 * depth,
+            vy: (Math.random() - 0.5) * 0.28 * depth,
+            radius: 1.1 + depth * 1.8,
+            depth
+          });
+        }
+      };
+
+      resizeCanvas();
+      initParticles();
+      window.addEventListener('resize', () => {
+        resizeCanvas();
+        initParticles();
+      }, { passive: true });
+
+      if (isFinePointer) {
+        hero.addEventListener('mousemove', (e) => {
+          const rect = hero.getBoundingClientRect();
+          targetNx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+          targetNy = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+        }, { passive: true });
+        hero.addEventListener('mouseleave', () => {
+          targetNx = 0;
+          targetNy = 0;
+        });
+      }
+
+      const draw = () => {
+        if (!isHeroVisible) {
+          rafId = null;
+          return;
+        }
+        mouseNx += (targetNx - mouseNx) * 0.06;
+        mouseNy += (targetNy - mouseNy) * 0.06;
+
+        ctx.clearRect(0, 0, width, height);
+        const darkMode = document.body.classList.contains('dark');
+        const dotColor = darkMode ? '240, 240, 255' : '17, 17, 25';
+        const lineColor = darkMode ? '165, 180, 252' : '79, 70, 229';
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < -20) p.x = width + 20;
+          if (p.x > width + 20) p.x = -20;
+          if (p.y < -20) p.y = height + 20;
+          if (p.y > height + 20) p.y = -20;
+
+          p.px = p.x + mouseNx * p.depth * 26;
+          p.py = p.y + mouseNy * p.depth * 26;
+        }
+
+        for (let i = 0; i < particles.length; i++) {
+          const a = particles[i];
+          for (let j = i + 1; j < particles.length; j++) {
+            const b = particles[j];
+            const dx = a.px - b.px;
+            const dy = a.py - b.py;
+            const distSq = dx * dx + dy * dy;
+            if (distSq < 15000) {
+              const alpha = (1 - distSq / 15000) * (darkMode ? 0.16 : 0.12);
+              ctx.strokeStyle = `rgba(${lineColor}, ${alpha.toFixed(3)})`;
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(a.px, a.py);
+              ctx.lineTo(b.px, b.py);
+              ctx.stroke();
+            }
+          }
+
+          ctx.fillStyle = `rgba(${dotColor}, ${(0.25 + a.depth * 0.45).toFixed(2)})`;
+          ctx.beginPath();
+          ctx.arc(a.px, a.py, a.radius, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        rafId = requestAnimationFrame(draw);
+      };
+
+      const heroObserver = new IntersectionObserver((entries) => {
+        isHeroVisible = entries[0].isIntersecting;
+        if (isHeroVisible && !rafId) {
+          rafId = requestAnimationFrame(draw);
+        }
+      }, { threshold: 0.05 });
+
+      heroObserver.observe(hero);
+      rafId = requestAnimationFrame(draw);
+    }
   }
 
   const customCursor = document.getElementById('customCursor');
