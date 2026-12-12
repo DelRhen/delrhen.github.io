@@ -448,8 +448,6 @@ section {
   padding-top: calc(var(--space-xxl) + 1.5rem);
   position: relative;
   overflow: hidden;
-  --mouse-x: 50%;
-  --mouse-y: 45%;
   --parallax-x: 0;
   --parallax-y: 0;
 }
@@ -463,24 +461,54 @@ section {
   z-index: 0;
 }
 
+.hero-spotlight {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 720px;
+  height: 720px;
+  margin: -360px 0 0 -360px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.14) 0%, transparent 62%);
+  opacity: 0;
+  transform: translate3d(50vw, 45vh, 0);
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform, opacity;
+}
+
+#hero.is-parallax-active .hero-spotlight {
+  opacity: 1;
+}
+
 #hero::before {
   content: "";
   position: absolute;
   inset: -24px;
   background-image:
-    radial-gradient(640px circle at var(--mouse-x) var(--mouse-y), rgba(99, 102, 241, 0.14), transparent 60%),
     radial-gradient(520px circle at 20% 25%, rgba(56, 189, 248, 0.08), transparent 55%),
     radial-gradient(520px circle at 80% 75%, rgba(168, 85, 247, 0.08), transparent 55%),
     linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 100% 100%, 56px 56px, 56px 56px;
+  background-size: 100% 100%, 100% 100%, 56px 56px, 56px 56px;
   mask-image: radial-gradient(ellipse 85% 80% at 50% 45%, #000 35%, transparent 100%);
   -webkit-mask-image: radial-gradient(ellipse 85% 80% at 50% 45%, #000 35%, transparent 100%);
   transform: translate3d(calc(var(--parallax-x) * -18px), calc(var(--parallax-y) * -18px), 0);
-  transition: transform 0.25s ease-out;
+  transition: transform 0.35s ease-out;
   pointer-events: none;
   z-index: 0;
   will-change: transform;
+}
+
+#hero.is-parallax-active::before,
+#hero.is-parallax-active .hero-badge,
+#hero.is-parallax-active .hero-greeting,
+#hero.is-parallax-active .hero-name,
+#hero.is-parallax-active .hero-role,
+#hero.is-parallax-active .hero-cta,
+#hero.is-parallax-active .social-links {
+  transition: none;
 }
 
 #hero > .container {
@@ -1507,10 +1535,11 @@ footer p {
     left: 0;
     width: 28px;
     height: 28px;
+    margin: -14px 0 0 -14px;
     pointer-events: none;
     z-index: 99999;
     opacity: 0;
-    transform: translate3d(-100px, -100px, 0) translate(-50%, -50%);
+    transform: translate3d(-100px, -100px, 0);
     transition: opacity 0.2s ease;
     will-change: transform;
   }

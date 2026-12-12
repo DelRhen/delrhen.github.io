@@ -156,22 +156,91 @@ document.addEventListener('DOMContentLoaded', function () {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const hero = document.getElementById('hero');
-  if (hero && isFinePointer && !prefersReducedMotion) {
-    hero.addEventListener('mousemove', (e) => {
-      const rect = hero.getBoundingClientRect();
-      const xPct = ((e.clientX - rect.left) / rect.width) * 100;
-      const yPct = ((e.clientY - rect.top) / rect.height) * 100;
-      const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-      const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+  const heroSpotlight = document.getElementById('heroSpotlight');
+  const heroPointer = { targetNx: 0, targetNy: 0 };
 
+  if (hero && isFinePointer && !prefersReducedMotion) {
+    let clientX = 0;
+    let clientY = 0;
+    let currentNx = 0;
+    let currentNy = 0;
+    let currentSpotX = 0;
+    let currentSpotY = 0;
+    let isHoveringHero = false;
+    let heroRafId = null;
+
+    const updateHeroParallax = () => {
+      heroRafId = null;
+      if (!isHoveringHero) return;
+
+      const rect = hero.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+
+      const localX = clientX - rect.left;
+      const localY = clientY - rect.top;
+      const targetNx = (localX / rect.width - 0.5) * 2;
+      const targetNy = (localY / rect.height - 0.5) * 2;
+
+      heroPointer.targetNx = targetNx;
+      heroPointer.targetNy = targetNy;
+
+      currentNx += (targetNx - currentNx) * 0.18;
+      currentNy += (targetNy - currentNy) * 0.18;
+      currentSpotX += (localX - currentSpotX) * 0.25;
+      currentSpotY += (localY - currentSpotY) * 0.25;
+
+      if (heroSpotlight) {
+        heroSpotlight.style.transform = `translate3d(${currentSpotX.toFixed(1)}px, ${currentSpotY.toFixed(1)}px, 0)`;
+      }
+      hero.style.setProperty('--parallax-x', currentNx.toFixed(3));
+      hero.style.setProperty('--parallax-y', currentNy.toFixed(3));
+
+      const settled =
+        Math.abs(targetNx - currentNx) < 0.002 &&
+        Math.abs(targetNy - currentNy) < 0.002 &&
+        Math.abs(localX - currentSpotX) < 0.5 &&
+        Math.abs(localY - currentSpotY) < 0.5;
+
+      if (!settled) {
+        heroRafId = requestAnimationFrame(updateHeroParallax);
+      }
+    };
+
+    hero.addEventListener('mouseenter', (e) => {
+      const rect = hero.getBoundingClientRect();
+      clientX = e.clientX;
+      clientY = e.clientY;
+      currentSpotX = clientX - rect.left;
+      currentSpotY = clientY - rect.top;
+      isHoveringHero = true;
       hero.classList.add('is-parallax-active');
-      hero.style.setProperty('--mouse-x', `${xPct}%`);
-      hero.style.setProperty('--mouse-y', `${yPct}%`);
-      hero.style.setProperty('--parallax-x', nx.toFixed(3));
-      hero.style.setProperty('--parallax-y', ny.toFixed(3));
+      if (!heroRafId) {
+        heroRafId = requestAnimationFrame(updateHeroParallax);
+      }
+    }, { passive: true });
+
+    hero.addEventListener('mousemove', (e) => {
+      clientX = e.clientX;
+      clientY = e.clientY;
+      if (!isHoveringHero) {
+        isHoveringHero = true;
+        hero.classList.add('is-parallax-active');
+      }
+      if (!heroRafId) {
+        heroRafId = requestAnimationFrame(updateHeroParallax);
+      }
     }, { passive: true });
 
     hero.addEventListener('mouseleave', () => {
+      isHoveringHero = false;
+      heroPointer.targetNx = 0;
+      heroPointer.targetNy = 0;
+      currentNx = 0;
+      currentNy = 0;
+      if (heroRafId) {
+        cancelAnimationFrame(heroRafId);
+        heroRafId = null;
+      }
       hero.classList.remove('is-parallax-active');
       hero.style.setProperty('--parallax-x', '0');
       hero.style.setProperty('--parallax-y', '0');
@@ -179,10 +248,20 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   function attach3DTilt(el, { maxTilt = 8, lift = -4, scale = 1.015, innerParallax = 0 } = {}) {
-    el.addEventListener('mousemove', (e) => {
+    let clientX = 0;
+    let clientY = 0;
+    let tiltRafId = null;
+    let isTilting = false;
+
+    const applyTilt = () => {
+      tiltRafId = null;
+      if (!isTilting) return;
+
       const rect = el.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width;
-      const y = (e.clientY - rect.top) / rect.height;
+      if (!rect.width || !rect.height) return;
+
+      const x = (clientX - rect.left) / rect.width;
+      const y = (clientY - rect.top) / rect.height;
       const rotateY = (x - 0.5) * 2 * maxTilt;
       const rotateX = (0.5 - y) * 2 * maxTilt;
 
@@ -197,9 +276,23 @@ document.addEventListener('DOMContentLoaded', function () {
         el.style.setProperty('--img-x', `${ix.toFixed(1)}px`);
         el.style.setProperty('--img-y', `${iy.toFixed(1)}px`);
       }
+    };
+
+    el.addEventListener('mousemove', (e) => {
+      clientX = e.clientX;
+      clientY = e.clientY;
+      isTilting = true;
+      if (!tiltRafId) {
+        tiltRafId = requestAnimationFrame(applyTilt);
+      }
     }, { passive: true });
 
     el.addEventListener('mouseleave', () => {
+      isTilting = false;
+      if (tiltRafId) {
+        cancelAnimationFrame(tiltRafId);
+        tiltRafId = null;
+      }
       el.classList.remove('is-tilting');
       el.style.transform = '';
       el.style.setProperty('--glare-opacity', '0');
@@ -230,8 +323,6 @@ document.addEventListener('DOMContentLoaded', function () {
       let height = 0;
       let mouseNx = 0;
       let mouseNy = 0;
-      let targetNx = 0;
-      let targetNy = 0;
       let rafId = null;
       let isHeroVisible = true;
 
@@ -266,30 +357,20 @@ document.addEventListener('DOMContentLoaded', function () {
         initParticles();
       }, { passive: true });
 
-      if (isFinePointer) {
-        hero.addEventListener('mousemove', (e) => {
-          const rect = hero.getBoundingClientRect();
-          targetNx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-          targetNy = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-        }, { passive: true });
-        hero.addEventListener('mouseleave', () => {
-          targetNx = 0;
-          targetNy = 0;
-        });
-      }
-
       const draw = () => {
-        if (!isHeroVisible) {
+        if (!isHeroVisible || document.hidden) {
           rafId = null;
           return;
         }
-        mouseNx += (targetNx - mouseNx) * 0.06;
-        mouseNy += (targetNy - mouseNy) * 0.06;
+        mouseNx += (heroPointer.targetNx - mouseNx) * 0.06;
+        mouseNy += (heroPointer.targetNy - mouseNy) * 0.06;
 
         ctx.clearRect(0, 0, width, height);
         const darkMode = document.body.classList.contains('dark');
         const dotColor = darkMode ? '240, 240, 255' : '17, 17, 25';
         const lineColor = darkMode ? '165, 180, 252' : '79, 70, 229';
+        const maxAlpha = darkMode ? 0.16 : 0.12;
+        ctx.lineWidth = 1;
 
         for (let i = 0; i < particles.length; i++) {
           const p = particles[i];
@@ -312,9 +393,8 @@ document.addEventListener('DOMContentLoaded', function () {
             const dy = a.py - b.py;
             const distSq = dx * dx + dy * dy;
             if (distSq < 15000) {
-              const alpha = (1 - distSq / 15000) * (darkMode ? 0.16 : 0.12);
+              const alpha = (1 - distSq / 15000) * maxAlpha;
               ctx.strokeStyle = `rgba(${lineColor}, ${alpha.toFixed(3)})`;
-              ctx.lineWidth = 1;
               ctx.beginPath();
               ctx.moveTo(a.px, a.py);
               ctx.lineTo(b.px, b.py);
@@ -331,15 +411,20 @@ document.addEventListener('DOMContentLoaded', function () {
         rafId = requestAnimationFrame(draw);
       };
 
-      const heroObserver = new IntersectionObserver((entries) => {
-        isHeroVisible = entries[0].isIntersecting;
-        if (isHeroVisible && !rafId) {
+      const startCanvasIfActive = () => {
+        if (isHeroVisible && !document.hidden && !rafId) {
           rafId = requestAnimationFrame(draw);
         }
+      };
+
+      const heroObserver = new IntersectionObserver((entries) => {
+        isHeroVisible = entries[0].isIntersecting;
+        startCanvasIfActive();
       }, { threshold: 0.05 });
 
+      document.addEventListener('visibilitychange', startCanvasIfActive);
       heroObserver.observe(hero);
-      rafId = requestAnimationFrame(draw);
+      startCanvasIfActive();
     }
   }
 
@@ -349,14 +434,31 @@ document.addEventListener('DOMContentLoaded', function () {
     document.body.classList.add('has-custom-cursor');
 
     const interactiveSelector = 'a, button, .btn, [role="button"], input, textarea, select, .project-card, .skill-card';
+    let cursorX = -100;
+    let cursorY = -100;
+    let lastTarget = null;
+    let isHoveringInteractive = false;
+    let cursorRafId = null;
 
-    document.addEventListener('mousemove', (e) => {
-      customCursor.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0) translate(-50%, -50%)`;
+    const renderCursor = () => {
+      cursorRafId = null;
+      customCursor.style.transform = `translate3d(${cursorX}px, ${cursorY}px, 0)`;
       if (!customCursor.classList.contains('is-visible')) {
         customCursor.classList.add('is-visible');
       }
-      const isInteractive = e.target instanceof Element && e.target.closest(interactiveSelector) !== null;
-      customCursor.classList.toggle('is-hovering', isInteractive);
+      customCursor.classList.toggle('is-hovering', isHoveringInteractive);
+    };
+
+    document.addEventListener('mousemove', (e) => {
+      cursorX = e.clientX;
+      cursorY = e.clientY;
+      if (e.target !== lastTarget) {
+        lastTarget = e.target;
+        isHoveringInteractive = e.target instanceof Element && e.target.closest(interactiveSelector) !== null;
+      }
+      if (!cursorRafId) {
+        cursorRafId = requestAnimationFrame(renderCursor);
+      }
     }, { passive: true });
 
     document.addEventListener('mouseleave', () => {
