@@ -21,11 +21,13 @@ document.addEventListener('DOMContentLoaded', function () {
   ];
 
   let currentShapeIndex = 0;
-  const savedShape = localStorage.getItem('navbar-shape');
-  if (savedShape) {
-    const idx = shapes.findIndex(s => s.id === savedShape);
-    if (idx !== -1) currentShapeIndex = idx;
-  }
+  try {
+    const savedShape = localStorage.getItem('navbar-shape');
+    if (savedShape) {
+      const idx = shapes.findIndex(s => s.id === savedShape);
+      if (idx !== -1) currentShapeIndex = idx;
+    }
+  } catch (e) {}
 
   function applyShape(index) {
     if (!nav) return;
@@ -128,8 +130,6 @@ document.addEventListener('DOMContentLoaded', function () {
       } catch (e) {}
     });
   });
-
-  
 
   const fadeEls = document.querySelectorAll('.fade-in-up');
   const observer = new IntersectionObserver((entries, obs) => {
