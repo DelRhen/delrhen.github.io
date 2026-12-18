@@ -1257,17 +1257,18 @@ body.dark .webdev-banner::after {
   border-color: var(--accent);
 }
 
-.contact-qr-link {
+.contact-qr-btn {
   display: inline-flex;
   padding: 6px;
   border-radius: 12px;
   background: #ffffff;
   border: 1px solid var(--border);
   box-shadow: var(--shadow);
+  cursor: pointer;
   transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
-.contact-qr-link:hover {
+.contact-qr-btn:hover {
   transform: scale(1.04);
   border-color: var(--accent);
 }
@@ -1277,6 +1278,22 @@ body.dark .webdev-banner::after {
   width: 120px;
   height: 120px;
   border-radius: 6px;
+}
+
+.qr-modal-frame {
+  display: inline-flex;
+  padding: 12px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.qr-modal-img {
+  display: block;
+  width: 240px;
+  height: 240px;
+  border-radius: 8px;
 }
 
 .scroll-progress {
