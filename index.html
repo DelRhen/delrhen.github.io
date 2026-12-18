@@ -582,10 +582,35 @@
     </div>
   </div>
 
-  <a href="#" class="floating-cv" id="floatingCvBtn">
-    <i class="bi bi-file-earmark-arrow-down-fill"></i>
-    <span class="cv-text">Download CV</span>
-  </a>
+  <div class="modal fade" id="cvQrModal" tabindex="-1" aria-labelledby="cvQrModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+      <div class="modal-content project-modal-content">
+        <div class="modal-header border-bottom-0">
+          <h5 class="modal-title" id="cvQrModalLabel"><i class="bi bi-qr-code me-2"></i>Download CV</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body text-center pt-0 pb-4 px-4">
+          <div class="qr-modal-frame mx-auto mb-3">
+            <img
+              id="cvQrImg"
+              src="https://api.qrserver.com/v1/create-qr-code/?size=260x260&format=svg&qzone=2&ecc=M&color=000000&bgcolor=ffffff&data=https%3A%2F%2Fdelrhen.github.io%2Fassets%2Fcv.pdf"
+              alt="QR code to download CV"
+              class="qr-modal-img"
+              width="260"
+              height="260"
+              loading="lazy"
+            />
+          </div>
+          <p class="text-muted small mb-0">Scan to download my CV</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button type="button" class="floating-cv" id="floatingCvBtn" data-bs-toggle="modal" data-bs-target="#cvQrModal" aria-label="Open QR to download CV">
+    <i class="bi bi-qr-code"></i>
+    <span class="cv-text">OPEN QR TO DOWNLOAD</span>
+  </button>
 
   <div class="copy-toast" id="copyToast" role="status" aria-live="polite">Copied!</div>
 

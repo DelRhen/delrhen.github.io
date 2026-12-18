@@ -1408,6 +1408,8 @@ footer p {
   border-radius: 50px;
   box-shadow: var(--shadow);
   text-decoration: none;
+  border: none;
+  cursor: pointer;
   font-weight: 600;
   font-size: 0.95rem;
   display: flex;
@@ -1435,7 +1437,7 @@ footer p {
 }
 
 .floating-cv:hover .cv-text {
-  max-width: 150px;
+  max-width: 240px;
   opacity: 1;
   margin-left: 8px;
 }

@@ -505,11 +505,19 @@ document.addEventListener('DOMContentLoaded', function () {
     }, duration);
   };
 
-  if (floatingCvBtn) {
-    floatingCvBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      showToast('CV download coming soon!', 2000);
+  const cvQrImg = document.getElementById('cvQrImg');
+  if (cvQrImg) {
+    const cvUrl = new URL('assets/cv.pdf', window.location.href).href;
+    const qrParams = new URLSearchParams({
+      size: '260x260',
+      format: 'svg',
+      qzone: '2',
+      ecc: 'M',
+      color: '000000',
+      bgcolor: 'ffffff',
+      data: cvUrl,
     });
+    cvQrImg.src = `https://api.qrserver.com/v1/create-qr-code/?${qrParams.toString()}`;
   }
 
   if (copyEmailBtn) {
