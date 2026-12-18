@@ -1257,6 +1257,28 @@ body.dark .webdev-banner::after {
   border-color: var(--accent);
 }
 
+.contact-qr-link {
+  display: inline-flex;
+  padding: 6px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.contact-qr-link:hover {
+  transform: scale(1.04);
+  border-color: var(--accent);
+}
+
+.contact-qr-img {
+  display: block;
+  width: 120px;
+  height: 120px;
+  border-radius: 6px;
+}
+
 .scroll-progress {
   position: fixed;
   top: 0;
