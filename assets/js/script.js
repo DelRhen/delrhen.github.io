@@ -143,6 +143,121 @@ document.addEventListener('DOMContentLoaded', function () {
 
   fadeEls.forEach(el => observer.observe(el));
 
+  const skillsSection = document.getElementById('skills');
+  const skillCarousels = document.querySelectorAll('.skills-carousel');
+  const prefersReducedMotionEarly = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (skillsSection && skillCarousels.length && !prefersReducedMotionEarly) {
+    const carouselStates = [];
+    let skillsVisible = true;
+    let skillsRafId = null;
+
+    const buildTrack = (state) => {
+      const { carousel, track, originals } = state;
+      track.innerHTML = '';
+      originals.forEach(node => track.appendChild(node.cloneNode(true)));
+
+      const firstOriginal = track.children[0];
+      const probeClone = originals[0].cloneNode(true);
+      probeClone.setAttribute('aria-hidden', 'true');
+      track.appendChild(probeClone);
+
+      const setWidth = probeClone.offsetLeft - firstOriginal.offsetLeft;
+      track.removeChild(probeClone);
+
+      if (!setWidth || setWidth <= 0) return;
+      state.setWidth = setWidth;
+
+      const minTotalWidth = Math.max(carousel.clientWidth, window.innerWidth) + setWidth * 2;
+      const copiesNeeded = Math.max(3, Math.ceil(minTotalWidth / setWidth));
+
+      for (let i = 1; i < copiesNeeded; i++) {
+        originals.forEach(node => {
+          const clone = node.cloneNode(true);
+          clone.setAttribute('aria-hidden', 'true');
+          track.appendChild(clone);
+        });
+      }
+    };
+
+    skillCarousels.forEach(carousel => {
+      const track = carousel.querySelector('.skills-track');
+      if (!track) return;
+      const originals = Array.from(track.children).map(node => node.cloneNode(true));
+      if (!originals.length) return;
+
+      const state = {
+        carousel,
+        track,
+        originals,
+        direction: parseFloat(carousel.dataset.direction) || -1,
+        speed: parseFloat(carousel.dataset.speed) || 0.4,
+        drift: parseFloat(carousel.dataset.drift) || 0.3,
+        setWidth: 0,
+        driftOffset: 0,
+        currentOffset: 0,
+        paused: false
+      };
+
+      buildTrack(state);
+
+      carousel.addEventListener('mouseenter', () => { state.paused = true; });
+      carousel.addEventListener('mouseleave', () => { state.paused = false; });
+
+      carouselStates.push(state);
+    });
+
+    const renderSkillsCarousel = () => {
+      if (!skillsVisible || document.hidden) {
+        skillsRafId = null;
+        return;
+      }
+
+      const scrollY = window.scrollY || window.pageYOffset || 0;
+
+      for (let i = 0; i < carouselStates.length; i++) {
+        const s = carouselStates[i];
+        if (!s.setWidth) continue;
+
+        if (!s.paused) {
+          s.driftOffset += s.drift * s.direction;
+        }
+
+        const targetOffset = s.driftOffset + scrollY * s.speed * s.direction;
+        s.currentOffset += (targetOffset - s.currentOffset) * 0.12;
+
+        const wrapped = (((s.currentOffset % s.setWidth) + s.setWidth) % s.setWidth) - s.setWidth;
+        s.track.style.transform = `translate3d(${wrapped.toFixed(2)}px, 0, 0)`;
+      }
+
+      skillsRafId = requestAnimationFrame(renderSkillsCarousel);
+    };
+
+    const startSkillsLoop = () => {
+      if (skillsVisible && !document.hidden && !skillsRafId) {
+        skillsRafId = requestAnimationFrame(renderSkillsCarousel);
+      }
+    };
+
+    const skillsObserver = new IntersectionObserver((entries) => {
+      skillsVisible = entries[0].isIntersecting;
+      startSkillsLoop();
+    }, { rootMargin: '200px 0px' });
+
+    skillsObserver.observe(skillsSection);
+    document.addEventListener('visibilitychange', startSkillsLoop);
+
+    let resizeTimer = null;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        carouselStates.forEach(buildTrack);
+      }, 150);
+    }, { passive: true });
+
+    startSkillsLoop();
+  }
+
   document.querySelectorAll('.project-img-wrapper[role="button"]').forEach(wrapper => {
     wrapper.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
