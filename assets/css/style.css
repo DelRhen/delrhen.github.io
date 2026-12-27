@@ -1031,6 +1031,14 @@ body:not(.dark) .project-card::after {
 .project-footer {
   margin-top: auto;
   padding-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.project-footer .btn {
+  border-width: 1px;
 }
 
 .project-modal-content {
